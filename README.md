@@ -6,26 +6,6 @@
 **Auteur :** `À COMPLÉTER (nom, prénom)` · **Module / encadrant :** `À COMPLÉTER` · **Année :** `À COMPLÉTER`
 
 ---
-
-## Table des matières
-
-1. [Résumé](#1-résumé)
-2. [Contexte : la compétition et la Task 2](#2-contexte--la-compétition-et-la-task-2)
-3. [Les données](#3-les-données)
-4. [Structure du dépôt](#4-structure-du-dépôt)
-5. [Environnement et reproduction](#5-environnement-et-reproduction)
-6. [Pipeline du notebook, cellule par cellule](#6-pipeline-du-notebook-cellule-par-cellule)
-7. [Prétraitement des données](#7-prétraitement-des-données)
-8. [Modèles](#8-modèles)
-9. [Entraînement et évaluation](#9-entraînement-et-évaluation)
-10. [Résultats et journal des expériences](#10-résultats-et-journal-des-expériences)
-11. [Problèmes rencontrés et leçons](#11-problèmes-rencontrés-et-leçons)
-12. [Format de soumission Codabench](#12-format-de-soumission-codabench)
-13. [Conformité aux règles de la Task 2](#13-conformité-aux-règles-de-la-task-2)
-14. [Limites et pistes d'amélioration](#14-limites-et-pistes-damélioration)
-15. [Références](#15-références)
-16. [Licence et usage des données](#16-licence-et-usage-des-données)
-
 ---
 
 ## 1. Résumé
@@ -193,19 +173,6 @@ MyDrive/web_mining/
 
 Encodeur Transformer sur l'historique, attention dirigée par la cible (de type DIN), couches de croisement DCN-v2 et MLP. Entraîné sur 500 000 lignes seulement, 2 époques.
 
-### 8.2 V2 – architecture inspirée de la solution classée 1re du challenge
-
-Inspirée du [rapport de la 1re place](https://arxiv.org/abs/2505.03543) (code : <https://github.com/pinskyrobin/WWW2025_MMCTR>) :
-
-1. **Table d'items** : concaténation `[embedding d'ID appris (64) ‖ embedding multimodal figé (128) ‖ tags poolés (16)]`.
-2. **Transformer conditionné par la cible** : chaque item de l'historique est concaténé à l'item cible puis projeté (`d_model = 128`) ; 2 couches d'encodeur, 4 têtes, encodage positionnel appris.
-3. **Résumé de la séquence** : concaténation des **k = 16 dernières sorties** (les plus récentes) et d'un **max-pooling** sur les positions valides.
-4. **Features additionnelles** : embeddings de `likes_level` et `views_level`, embedding de la cible.
-5. **Normalisation** `LayerNorm`, puis **DCN-v2** (3 couches de croisement) **en parallèle** d'un **MLP profond** (1024-512-256).
-6. **Tête finale** (64-32-1) → logit ; la sigmoïde donne le pCTR.
-
-Hyperparamètres : `batch = 512`, `lr = 5e-4`, AdamW sans weight decay, dropout 0,2, mixed precision (fp16).
-
 ### 8.3 V3 – V2 régularisé avec similarités explicites
 
 Réponse au surapprentissage observé (AUC d'entraînement 0,88 contre 0,70 en validation) :
@@ -341,7 +308,6 @@ Limite observée : 5 soumissions par jour.
 
 ## 15. Références
 
-- Rapport de la 1re place : *1st Place Solution of WWW 2025 EReL@MIR Workshop Multimodal CTR Prediction Challenge* – <https://arxiv.org/abs/2505.03543> (code : <https://github.com/pinskyrobin/WWW2025_MMCTR>).
 - Page du challenge : <https://erel-mir.github.io/challenge/mmctr-track2/>
 - Compétition Codabench : <https://www.codabench.org/competitions/5372/>
 - Jeu de données : MicroLens, *A Content-Driven Micro-Video Recommendation Dataset at Scale* ; version `MicroLens_1M_x2` sur ModelScope : <https://modelscope.cn/datasets/reczoo/MicroLens_1M_x2>
