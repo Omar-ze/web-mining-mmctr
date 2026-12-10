@@ -1,12 +1,6 @@
 # MM-CTR Challenge – Task 2 : Multimodal CTR Prediction
 
-> Projet **web_mining** – prédiction du taux de clic (CTR) de micro-vidéos à partir de l'historique des utilisateurs et d'embeddings multimodaux (texte + image) des items.
-> Compétition : *WWW 2025 EReL@MIR Workshop – Multimodal CTR Prediction Challenge*, Task 2, plateforme [Codabench #5372](https://www.codabench.org/competitions/5372/).
-
-**Auteur :** `À COMPLÉTER (nom, prénom)` · **Module / encadrant :** `À COMPLÉTER` · **Année :** `À COMPLÉTER`
-
----
----
+# Video : https://drive.google.com/file/d/11Vzh8uTo5WVftJ7KOl25Gm2V-8rlY1yW/view?usp=drive_link
 
 ## 1. Résumé
 
